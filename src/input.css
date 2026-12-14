@@ -1,0 +1,23 @@
+/* Scan only the page for class names, so other files do not add unused CSS. */
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+@layer base {
+  /* One clearly visible focus style for every keyboard-focusable element. */
+  :focus-visible {
+    outline: 3px solid var(--color-indigo-700);
+    outline-offset: 3px;
+  }
+
+  /* Lighter outline on the dark footer so it stays visible. */
+  footer :focus-visible {
+    outline-color: var(--color-amber-300);
+  }
+
+  /* Smooth scrolling only if the visitor has not asked for reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
